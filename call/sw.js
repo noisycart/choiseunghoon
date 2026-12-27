@@ -1,8 +1,8 @@
 importScripts('./parse.js')
-const version='call-notes-v18'
+const version='call-notes-v19'
 const assets=['./','./parse.js','./ui.js','./style.css','./manifest.webmanifest','./192.png','./512.png']
 self.oninstall=e=>e.waitUntil(caches.open(version).then(c=>c.addAll(assets.map(path=>new Request(new URL(path,self.registration.scope),{cache:'reload'})))).then(()=>self.skipWaiting()))
-self.onactivate=e=>e.waitUntil(Promise.all([clients.claim(),caches.delete('call-notes-v1'),caches.delete('call-notes-v2'),caches.delete('call-notes-v3'),caches.delete('call-notes-v4'),caches.delete('call-notes-v5'),caches.delete('call-notes-v6'),caches.delete('call-notes-v7'),caches.delete('call-notes-v8'),caches.delete('call-notes-v9'),caches.delete('call-notes-v10'),caches.delete('call-notes-v11'),caches.delete('call-notes-v12'),caches.delete('call-notes-v13'),caches.delete('call-notes-v14'),caches.delete('call-notes-v15'),caches.delete('call-notes-v16'),caches.delete('call-notes-v17')]))
+self.onactivate=e=>e.waitUntil(Promise.all([clients.claim(),caches.delete('call-notes-v1'),caches.delete('call-notes-v2'),caches.delete('call-notes-v3'),caches.delete('call-notes-v4'),caches.delete('call-notes-v5'),caches.delete('call-notes-v6'),caches.delete('call-notes-v7'),caches.delete('call-notes-v8'),caches.delete('call-notes-v9'),caches.delete('call-notes-v10'),caches.delete('call-notes-v11'),caches.delete('call-notes-v12'),caches.delete('call-notes-v13'),caches.delete('call-notes-v14'),caches.delete('call-notes-v15'),caches.delete('call-notes-v16'),caches.delete('call-notes-v17'),caches.delete('call-notes-v18')]))
 async function receive(req){
  let data
  try{

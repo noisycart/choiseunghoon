@@ -6,27 +6,25 @@
 <link rel="stylesheet" href="./style.css">
 <script defer src="./parse.js"></script><script defer src="./ui.js"></script>
 <body><main>
-<header><img src="./192.png" width="36" height="36" alt=""><h1>통화 녹음 변환기</h1><button id="guide" class="link">사용법</button><button id="install">앱 설치</button></header>
+<header><img src="./192.png" width="36" height="36" alt=""><h1>통화 녹음 변환기</h1><button id="install">앱 설치</button><button id="guide" class="link" aria-label="사용법" title="사용법"><svg class="lineIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0 M9 9a3 3 0 1 1 4 2.8q-1 .4-1 2M12 17v.1"/></svg></button></header>
 <section id="entry">
-<h2>통화 내용을 문답으로 정리하세요</h2>
-<p>앱 아이콘을 누르면 가져오는 방법을 볼 수 있습니다.</p><div class="apps" role="group" aria-label="앱별 가져오기 안내"><button id="app0" aria-haspopup="dialog" aria-label="삼성 음성 녹음 가져오기 안내"><svg class="appmark" aria-hidden="true" viewBox="0 0 40 40"><rect width="40" height="40" rx="13" fill="#ea354e"/><path d="M8 18v4m4-9v14m4-18v22m4-15v8m4-12v16m4-13v10m4-7v4" stroke="white" stroke-width="2.5" stroke-linecap="round"/></svg><span>음성 녹음</span></button><button id="app1" aria-haspopup="dialog" aria-label="클로바노트 가져오기 안내"><svg class="appmark" aria-hidden="true" viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#00865c"/><path fill="white" d="M10 8h20v20H19l-6 5v-5h-3z"/><path stroke="#00865c" stroke-width="2.5" d="M15 15h10m-10 6h7"/></svg><span>클로바노트</span></button><button id="app3" aria-haspopup="dialog" aria-label="다글로 가져오기 안내"><svg class="appmark" aria-hidden="true" viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#2465bc"/><path d="M10 12h21M10 20h14M10 28h9" stroke="white" stroke-width="4" stroke-linecap="round"/><circle cx="30" cy="27" r="4" fill="#ffde65"/></svg><span>다글로</span></button><button id="app2" aria-haspopup="dialog" aria-label="VITO 가져오기 안내"><svg class="appmark" aria-hidden="true" viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#244ba1"/><text x="20" y="26" font-family="Arial,sans-serif" font-weight="bold" font-size="13" text-anchor="middle" fill="white">VITO</text></svg><span>VITO</span></button></div>
-<label class="quickAuto"><span>공유받은 통화 자동 복사<small>다음 공유부터 변환 결과로 클립보드를 덮어씁니다.</small></span><input type="checkbox" role="switch" id="auto"><span aria-hidden="true" class="rail"></span></label>
 <div class="panel">
-<button class="primary" id="clip">클립보드에서 가져오기</button>
-<button id="open">파일 불러오기 <span>TXT · SRT · VTT</span></button>
-<small class="fileHint">서로 다른 앱의 파일도 한 번에 선택할 수 있습니다.</small>
-<input type="file" accept=".txt,.srt,.vtt,text/plain,text/vtt,application/x-subrip" multiple hidden id="files">
-<small class="desktop">PC에서는 TXT·SRT·VTT 파일을 이 화면에 끌어 놓아도 됩니다.</small>
-<div class="bar divider"><label for="raw">직접 붙여넣기</label><button class="link" id="demo">샘플로 체험하기</button></div>
-<textarea id="raw" placeholder="화자와 발언이 있는 원문을 붙여넣으면 바로 정리됩니다." spellcheck="false" autocomplete="off"></textarea>
-<button class="primary" id="run" disabled>문답으로 변환</button>
+<div class="actions">
+<button class="primary" id="clip"><svg class="lineIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5H5v16h14V5h-4M9 3h6v4H9zM9 12h6M9 16h4"/></svg>붙여넣기</button>
+<button id="open"><svg class="lineIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18V5h7l2 3h8v3M3 19l3-8h16l-3 8z"/></svg>파일 열기</button>
 </div>
-
-<small class="privacy">기기에서 변환하며 앱에 통화 기록을 저장하지 않습니다.</small>
+<input type="file" accept=".txt,.srt,.vtt,text/plain,text/vtt,application/x-subrip" multiple hidden id="files">
+<div class="bar inputTitle"><label for="raw">통화 원문</label><button class="link" id="demo">예시 보기</button></div>
+<textarea id="raw" placeholder="통화 내용을 붙여넣으세요." spellcheck="false" autocomplete="off"></textarea>
+<button class="primary" id="run" hidden disabled>변환하기</button>
+<div class="autoRow"><label for="auto">공유받은 통화 자동 복사</label><button id="autoInfo" aria-label="자동 복사 안내" aria-haspopup="dialog"><svg class="lineIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0 M12 11v5M12 7.6v.2"/></svg></button><label class="toggle"><input type="checkbox" role="switch" id="auto"><span aria-hidden="true" class="rail"></span></label></div>
+</div>
+<h2 class="appsTitle">앱별 사용법</h2><div class="apps" role="group" aria-label="앱별 가져오기 안내"><button id="app0" aria-haspopup="dialog" aria-label="삼성 음성 녹음 가져오기 안내"><svg class="appmark" aria-hidden="true" viewBox="0 0 40 40"><rect width="40" height="40" rx="13" fill="#ea354e"/><path d="M8 18v4m4-9v14m4-18v22m4-15v8m4-12v16m4-13v10m4-7v4" stroke="white" stroke-width="2.5" stroke-linecap="round"/></svg><span>음성 녹음</span></button><button id="app1" aria-haspopup="dialog" aria-label="클로바노트 가져오기 안내"><svg class="appmark" aria-hidden="true" viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#00865c"/><path fill="white" d="M10 8h20v20H19l-6 5v-5h-3z"/><path stroke="#00865c" stroke-width="2.5" d="M15 15h10m-10 6h7"/></svg><span>클로바노트</span></button><button id="app3" aria-haspopup="dialog" aria-label="다글로 가져오기 안내"><svg class="appmark" aria-hidden="true" viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#2465bc"/><path d="M10 12h21M10 20h14M10 28h9" stroke="white" stroke-width="4" stroke-linecap="round"/><circle cx="30" cy="27" r="4" fill="#ffde65"/></svg><span>다글로</span></button><button id="app2" aria-haspopup="dialog" aria-label="VITO 가져오기 안내"><svg class="appmark" aria-hidden="true" viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#244ba1"/><text x="20" y="26" font-family="Arial,sans-serif" font-weight="bold" font-size="13" text-anchor="middle" fill="white">VITO</text></svg><span>VITO</span></button></div>
+<small class="privacy"><svg class="lineIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3M12 15v2"/></svg>기기 내 처리 · 통화 내용 미저장</small>
 </section>
 <section hidden id="result">
 <div class="bar resultTop"><button id="reset">← 첫 화면</button><b id="info"></b></div>
-<label class="quickAuto"><span>공유받은 통화 자동 복사<small>다음 공유부터 변환 결과로 클립보드를 덮어씁니다.</small></span><input type="checkbox" role="switch" id="autoResult"><span aria-hidden="true" class="rail"></span></label>
+<div class="autoRow"><label for="autoResult">공유받은 통화 자동 복사</label><button id="autoResultInfo" aria-label="자동 복사 안내" aria-haspopup="dialog"><svg class="lineIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0 M12 11v5M12 7.6v.2"/></svg></button><label class="toggle"><input type="checkbox" role="switch" id="autoResult"><span aria-hidden="true" class="rail"></span></label></div>
 <p hidden id="batch" role="status"></p><p hidden id="hold" role="status"></p>
 <div id="roles" hidden><b>어느 화자가 본인인가요?</b><p>첫 발언을 보고 선택하세요. 선택하지 않으면 원래 화자 이름을 유지합니다.</p><div id="roleList"></div></div>
 <div id="manual" hidden><p>화자 없는 부분은 발언이 시작되는 곳에 커서를 놓고 표시하세요. 문장 중간에서도 나눌 수 있습니다.</p><button id="markMe">− 나</button> <button id="markOther">= 상대방</button></div>
@@ -48,7 +46,7 @@
 <div><label for="out">변환 결과 <small>직접 수정할 수 있습니다</small></label>
 <textarea id="out" aria-label="편집 가능한 변환 결과" autocomplete="off" spellcheck="false"></textarea>
 </div></div><div class="bar"><button id="view">원문 보기</button><button id="originalSave">원문 저장</button><button id="save">문답 저장</button></div>
-<footer><button id="homeBottom" aria-label="첫 화면으로 돌아가기">첫 화면</button><button class="primary" id="copy">복사하기</button><button id="send">공유하기</button></footer>
+<footer><button id="homeBottom" aria-label="첫 화면으로 돌아가기" title="첫 화면"><svg class="lineIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v11h5v-7h4v7h5V10"/></svg></button><button class="primary" id="copy"><svg class="lineIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9h12v12H9zM5 15H3V3h12v2"/></svg><span id="copyText">복사하기</span></button><button id="send"><svg class="lineIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3m-4 4 4-4 4 4M5 11v10h14V11"/></svg><span id="sendText">공유하기</span></button></footer>
 </section>
 <p id="msg" role="status"></p>
 <dialog aria-label="원문 및 안내"><button id="close">닫기</button><pre></pre></dialog>
@@ -57,6 +55,7 @@
 <h3><svg class="appmark" aria-hidden="true" viewBox="0 0 40 40"><rect width="40" height="40" rx="13" fill="#ea354e"/><path d="M8 18v4m4-9v14m4-18v22m4-15v8m4-12v16m4-13v10m4-7v4" stroke="white" stroke-width="2.5" stroke-linecap="round"/></svg>음성 녹음</h3>
 <ol><li>목록에서 녹음 한 건을 열고 텍스트 화면에서 화자 이름을 확인합니다.</li><li><b>공유 → 텍스트 파일 → 통화 변환기</b>를 선택합니다.</li></ol>
 <p>삼성 음성 녹음 기준입니다. 전사문은 녹음 앱에 남습니다. 별도 파일이 필요하면 변환 후 ‘원문 저장’을 누르세요. ‘문답 저장’은 직접 수정한 결과를 저장합니다. 목록에서 바로 공유하면 화자 정보가 빠질 수 있습니다. 다른 녹음 앱은 내보내기 형식에 따라 인식되지 않을 수 있습니다.</p>
+<details><summary>파일 열기와 붙여넣기</summary><p>TXT · SRT · VTT 파일을 여러 앱에서 함께 선택할 수 있습니다. PC에서는 파일을 끌어 놓으세요. 음성 파일은 먼저 녹취 앱에서 텍스트로 바꿔 주세요. 원문을 붙여넣으면 바로 문답으로 정리됩니다.</p></details>
 <details><summary>다른 녹취 앱과 자막</summary>
 <p><b>다글로</b> · 다글로에서 통화를 열고 ⋮ → 스크립트 다운로드를 누르세요. txt를 선택하고 ‘참석자 표시’와 ‘타임스탬프’를 모두 켠 뒤 확인을 누르세요. 다운로드에서 TXT 파일을 여세요.</p>
 <p><b>클로바노트</b>에서 음성 기록을 TXT로 내려받으세요. 참석자 이름을 포함하면 첫 발언을 보고 본인을 선택할 수 있습니다.</p>
@@ -80,7 +79,7 @@
 <details><summary>공유 목록에 변환기가 없을 때</summary><p id="check"></p><p>Chrome에서 앱으로 설치했는지 확인하고 공유 목록의 더보기를 열어 보세요. 아래 버튼은 가상 예시만 사용합니다. 목록에 변환기가 없으면 취소하세요.</p>
 <button id="testFile">TXT 테스트</button> <button id="testText">글자 테스트</button><small id="probeMsg" role="status"></small></details>
 <details><summary>공유받은 통화 자동 복사</summary><p>다른 앱에서 통화 변환기로 공유할 때 적용됩니다. 파일 열기와 붙여넣기는 직접 복사하세요.</p><p>다음 공유부터 기존 클립보드를 덮어씁니다. 겹친 대화는 ↔ 표시와 함께 복사합니다. 본인 선택이 필요하면 선택 직후 복사하고, 화자 정보가 없는 구간은 직접 복사하세요. 연결된 PC에도 전달될 수 있습니다. 브라우저에서 차단하면 복사하기를 누르세요.</p></details>
-<details><summary>개인정보와 앱 정보</summary><p>변환은 이 기기에서 처리하고 정리 방식과 자동 복사 설정만 기억합니다. 복사한 내용은 기기 클립보드에 남을 수 있습니다. 저장하거나 공유한 사본은 선택한 앱에서 관리하세요.</p><small id="state">오프라인 준비 확인 중</small><small>버전 18 · 공유받은 통화 자동 복사</small></details>
+<details><summary>개인정보와 앱 정보</summary><p>변환은 이 기기에서 처리하고 정리 방식과 자동 복사 설정만 기억합니다. 복사한 내용은 기기 클립보드에 남을 수 있습니다. 저장하거나 공유한 사본은 선택한 앱에서 관리하세요.</p><small id="state">오프라인 준비 확인 중</small><small>버전 19 · 공유받은 통화 자동 복사</small></details>
 </dialog>
 <dialog id="sheet" aria-labelledby="sheetTitle"><div class="bar"><b id="sheetTitle">가져오는 방법</b><button id="exitSheet">닫기</button></div><div id="card0" hidden><h3><svg class="appmark" aria-hidden="true" viewBox="0 0 40 40"><rect width="40" height="40" rx="13" fill="#ea354e"/><path d="M8 18v4m4-9v14m4-18v22m4-15v8m4-12v16m4-13v10m4-7v4" stroke="white" stroke-width="2.5" stroke-linecap="round"/></svg>삼성 음성 녹음</h3><ol><li>개별 통화를 열고 텍스트 화면에서 화자 이름을 확인하세요.</li><li>공유 → 텍스트 파일 → 통화 변환기를 선택하세요.</li></ol><p>목록에서 바로 공유하면 화자 이름이 빠질 수 있습니다.</p></div><div id="card1" hidden><h3><svg class="appmark" aria-hidden="true" viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#00865c"/><path fill="white" d="M10 8h20v20H19l-6 5v-5h-3z"/><path stroke="#00865c" stroke-width="2.5" d="M15 15h10m-10 6h7"/></svg>클로바노트</h3><ol><li>음성 기록을 참석자 이름이 포함된 TXT로 내려받으세요.</li><li>파일을 열고 첫 발언을 보고 본인을 선택하세요.</li></ol><p>여러 파일을 열면 통화마다 본인을 따로 선택할 수 있습니다.</p></div><div id="card3" hidden><h3><svg class="appmark" aria-hidden="true" viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#2465bc"/><path d="M10 12h21M10 20h14M10 28h9" stroke="white" stroke-width="4" stroke-linecap="round"/><circle cx="30" cy="27" r="4" fill="#ffde65"/></svg>다글로</h3><p>다글로에서 통화를 열고 ⋮ → 스크립트 다운로드를 누르세요. txt를 선택하고 ‘참석자 표시’와 ‘타임스탬프’를 모두 켠 뒤 확인을 누르세요.</p><p>다운로드에서 .m4a.txt로 끝나는 파일을 열고 본인을 선택하세요. 같은 사람이 여러 번호로 나뉘면 ‘참석자 합치기’를 이용하세요.</p></div><div id="card2" hidden><h3><svg class="appmark" aria-hidden="true" viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#244ba1"/><text x="20" y="26" font-family="Arial,sans-serif" font-weight="bold" font-size="13" text-anchor="middle" fill="white">VITO</text></svg>VITO</h3><ol><li>최근 통화 → 선택 → 통화 체크 → 내보내기 화살표 → 텍스트 내보내기를 누르세요.</li><li>노란 완료 알림에서 공유하기 → 통화 변환기를 선택하세요.</li></ol><p>전문을 복사하려면 텍스트 공유 화면의 복사 아이콘을 사용하세요.</p></div><button class="primary" id="take"></button></dialog>
 <div hidden id="incoming"><!--incoming--></div>

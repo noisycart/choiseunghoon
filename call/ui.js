@@ -24,10 +24,11 @@ function show(s){document.querySelector('pre').textContent=s;document.querySelec
 $('close').onclick=()=>document.querySelector('dialog').close()
 let initial='',mode='brief'
 try{const pref=localStorage.getItem('mode');if(['brief','full','strict'].includes(pref))mode=pref}catch{}
+$('autoInfo').onclick=$('autoResultInfo').onclick=()=>show('공유받은 통화 자동 복사\n\n다음 공유부터 변환 결과로 클립보드를 덮어씁니다. 연결된 PC에도 전달될 수 있습니다.\n\n본인 선택이 필요하면 선택 직후 복사합니다. 화자 정보가 없는 구간은 직접 복사하세요. 파일 열기와 붙여넣기에는 적용되지 않습니다.')
 $('guide').onclick=()=>$('help').showModal()
 $('dismiss').onclick=()=>$('help').close()
 $('install').hidden=$('setup').hidden=matchMedia('(display-mode: standalone)').matches
-raw.oninput=()=>{$('run').disabled=!raw.value.trim()}
+raw.oninput=()=>{$('run').hidden=$('run').disabled=!raw.value.trim()}
 addEventListener('beforeunload',e=>{
  if(!$('result').hidden&&initial!==out.value){e.preventDefault();e.returnValue=true}
 })
@@ -207,8 +208,8 @@ function render(texts,style=mode){
  if(texts!==originals)$('hold').hidden=true
  $('batch').hidden=texts.length===1
  $('batch').textContent=texts.length+'건이 한 문서에 있습니다. 복사·공유·문답 저장에 모두 포함됩니다.'
- $('copy').textContent=texts.length===1?'복사하기':'전체 복사'
- $('send').textContent=texts.length===1?'공유하기':'전체 공유' 
+ $('copyText').textContent=texts.length===1?'복사하기':'전체 복사'
+ $('sendText').textContent=texts.length===1?'공유하기':'전체 공유' 
  mode=style;try{localStorage.setItem('mode',style)}catch{}
  $('source').value=texts.join('\n\n────────\n\n')
  $('source').scrollTop=0
@@ -271,7 +272,7 @@ paths.forEach((kind,i)=>{
  $('app'+i).onclick=()=>{
   paths.forEach((_,j)=>$('card'+j).hidden=i!==j)
   const action=kind==='share'?($('install').hidden?'clip':'install'):kind==='file'?'open':'clip'
-  $('take').textContent={clip:kind==='share'?'복사한 텍스트 가져오기':'클립보드에서 가져오기',install:'공유 메뉴에 추가하려면 앱 설치',open:'파일 불러오기'}[action]
+  $('take').textContent={clip:kind==='share'?'복사한 텍스트 가져오기':'붙여넣기',install:'공유 메뉴에 추가하려면 앱 설치',open:'파일 열기'}[action]
   $('take').onclick=()=>{sheet.close();$(action).click()}
   sheet.showModal();sheet.scrollTop=0
  }
